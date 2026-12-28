@@ -35,7 +35,7 @@ jobs:
           persist-credentials: false
 
       # Respeta rust-toolchain.toml (pin + rustfmt + clippy) y trae cache integrado.
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           # Por defecto exporta `CARGO_BUILD_WARNINGS=deny` a todos los steps, también a
           # `cargo test` y a la MSRV, donde el gate local no lo lleva. Vacío = no exportarlo:
@@ -44,7 +44,7 @@ jobs:
 
       # Binarios precompilados: instalarlos desde fuente costaría más que todo el resto del job.
       - name: Instalar cargo-hack, cargo-semver-checks y cargo-deny
-        uses: taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519 # v2.90.5
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
         with:
           tool: cargo-hack,cargo-semver-checks,cargo-deny
 
@@ -99,7 +99,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           # Tiene que coincidir con `rust-version` de `Cargo.toml`.
           toolchain: "1.85.0"
@@ -120,7 +120,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           build-warnings: ""
 
